@@ -1,3 +1,4 @@
+
 # OS
 .DS_Store
 Thumbs.db
@@ -9,20 +10,41 @@ Thumbs.db
 # Logs
 *.log
 
+# Environment / Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Dependencies
+/vendor/
+node_modules/
+backend/vendor/
+backend/node_modules/
+
+# Laravel
+backend/bootstrap/cache/*
+backend/storage/*.key
+backend/_ide_helper.php
+backend/.phpstorm.meta.php
+
 # Flutter
 mobile/.dart_tool/
 mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
 
-# Laravel
-backend/vendor/
-backend/node_modules/
-backend/storage/logs/*
-backend/storage/framework/cache/*
-backend/storage/framework/sessions/*
-backend/storage/framework/views/*
-backend/bootstrap/cache/*
-backend/.env
+# Go
+grading-service/vendor/
+grading-service/bin/
 
-# IDE Helper
-backend/_ide_helper.php
-backend/.phpstorm.meta.php
+# Build artifacts
+public/build/
+dist/
+coverage/
+
+# Temporary files
+*.tmp
+*.swp

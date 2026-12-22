@@ -1,0 +1,17 @@
+vendor
+node_modules
+.git
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+!storage/logs/.gitignore
+!storage/framework/cache/.gitignore
+!storage/framework/cache/data
+!storage/framework/sessions/.gitignore
+!storage/framework/views/.gitignore
+.env
+.env.*
+!.env.example
+tests
+.phpunit.result.cache
