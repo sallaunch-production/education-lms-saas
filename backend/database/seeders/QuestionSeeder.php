@@ -2,12 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 class QuestionSeeder extends Seeder
 {
-    private const TEACHER_ID = 4; // Jokowi Teacher
+
 
     public function run(): void
     {
@@ -28,7 +29,9 @@ class QuestionSeeder extends Seeder
             ['AR-005', 'arithmetic', '9 + 14 = ...', '9 plus 14 equals 23.', ['21', '22', '23', '24'], 'C'],
         ];
 
-        DB::transaction(function () use ($questions) {
+        $teacherId = User::role('teacher')->orderBy('id')->firstOrFail()->id;
+
+        DB::transaction(function () use ($questions, $teacherId) {
             $now = now();
 
             foreach ($questions as [$code, $slug, $content, $explanation, $options, $correct]) {
@@ -42,7 +45,7 @@ class QuestionSeeder extends Seeder
                     ['code' => $code],
                     [
                         'question_category_id' => $categoryId,
-                        'created_by' => self::TEACHER_ID,
+                        'created_by' => $teacherId,
                         'type' => 'multiple_choice',
                         'content' => $content,
                         'explanation' => $explanation,

@@ -35,19 +35,13 @@ class LessonSeeder extends Seeder
         foreach ($lessons as [$week, $title]) {
 
             Lesson::create([
-
                 'course_id' => $course->id,
-
                 'week' => $week,
-
+                'position' => $week,
                 'title' => $title,
-
                 'content' => "Learning material for week {$week}.",
-
-                'zoom_link' => null,
-
-                'is_exam' => in_array($week, [8, 15]),
-
+                'is_published' => true,
+                'published_at' => now(),
             ]);
 
         }

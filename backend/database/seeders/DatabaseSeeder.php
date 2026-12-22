@@ -20,6 +20,9 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             CourseSeeder::class,
             LessonSeeder::class,
+            QuestionCategorySeeder::class,
+            QuestionSeeder::class,
+            QuizSeeder::class,
         ]);
     }
 }
