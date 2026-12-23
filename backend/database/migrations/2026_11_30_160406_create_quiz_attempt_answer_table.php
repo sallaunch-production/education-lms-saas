@@ -4,8 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
-
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('quiz_attempt_answers', function (Blueprint $table) {
@@ -51,11 +51,10 @@ return new class extends Migration {
                 'quiz_attempt_answers_attempt_question_unique'
             );
 
-            // Optimation for searching answers based on question order   
+            // Optimation for searching answers based on question order
             $table->index(['quiz_attempt_id', 'position']);
         });
     }
-
 
     public function down(): void
     {

@@ -15,18 +15,15 @@ class QuizAttemptController extends Controller
     public function __construct(
         private QuizAttemptService $attempts,
         private QuizResultService $results,
-    ) {
+    ) {}
 
-    }
+    // Start a quiz attempt and return the questions to the client (Flutter).
 
-    
-     // Start a quiz attempt and return the questions to the client (Flutter).
-    
-     // Security: the response is built from an explicit whitelist, so only fields
-     // the client needs to render a question are exposed. The answer key
-     // (is_correct) and internal metadata (created_by, is_active, category, etc.)
-     // never leave the server, even if the stored snapshot contains them later.
-    
+    // Security: the response is built from an explicit whitelist, so only fields
+    // the client needs to render a question are exposed. The answer key
+    // (is_correct) and internal metadata (created_by, is_active, category, etc.)
+    // never leave the server, even if the stored snapshot contains them later.
+
     public function start(Request $request, Quiz $quiz): JsonResponse
     {
         // Create (or resume) the attempt for the authenticated user.
@@ -82,7 +79,7 @@ class QuizAttemptController extends Controller
             'data' => [
                 'question_id' => $answer->question_id,
                 'selected_option_id' => $answer->selected_option_id,
-            ]
+            ],
         ]);
     }
 
@@ -101,14 +98,14 @@ class QuizAttemptController extends Controller
                 'score_percentage' => $graded->score_percentage,
                 'is_passed' => $graded->is_passed,
                 'answers' => $graded->answers
-                            ->sortBy('position')
-                            ->values()
-                            ->map(fn ($a) => [  
-                                'question_id' => $a->question_id,
-                                'is_correct' => $a->is_correct,
-                                'awarded_points' => $a->awarded_points,
-                            ]),
-            ]   
+                    ->sortBy('position')
+                    ->values()
+                    ->map(fn ($a) => [
+                        'question_id' => $a->question_id,
+                        'is_correct' => $a->is_correct,
+                        'awarded_points' => $a->awarded_points,
+                    ]),
+            ],
         ]);
     }
 
@@ -116,5 +113,4 @@ class QuizAttemptController extends Controller
     {
         abort_unless($attempt->user_id === $request->user()->id, 403);
     }
-
 }

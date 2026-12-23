@@ -13,7 +13,7 @@ class LessonFactory extends Factory
 
             'course_id' => Course::factory(),
 
-            'week' => fake()->numberBetween(1,15),
+            'week' => fake()->numberBetween(1, 15),
 
             'title' => fake()->sentence(),
 
@@ -21,7 +21,7 @@ class LessonFactory extends Factory
 
             'zoom_link' => 'https://meet.google.com',
 
-            'is_exam' => false
+            'is_exam' => false,
 
         ];
     }

@@ -41,7 +41,6 @@ class QuizAttempt extends Model
         return $this->belongsTo(Quiz::class);
     }
 
-
     public function isExpired(?Quiz $quiz = null): bool
     {
         $quiz ??= $this->quiz;
@@ -57,7 +56,6 @@ class QuizAttempt extends Model
         );
     }
 
-    
     public function student(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');

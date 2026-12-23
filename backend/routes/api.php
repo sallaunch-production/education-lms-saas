@@ -1,9 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\QuizAttemptController;
-
+use Illuminate\Support\Facades\Route;
 
 Route::get('/health', function () {
     return response()->json([
@@ -16,16 +15,16 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
-    
-    Route::get('/me', function(){
+
+    Route::get('/me', function () {
         return response()->json([
             'authenticated' => true,
-            'user' => request()->user(), 
+            'user' => request()->user(),
         ]);
     });
-    
+
     Route::post('quizzes/{quiz}/attempts', [QuizAttemptController::class, 'start']);
     Route::put('quiz-attempts/{quizAttempt}/answers/{questionId}', [QuizAttemptController::class, 'answer']);
     Route::post('quiz-attempts/{quizAttempt}/submit', [QuizAttemptController::class, 'submit']);
 
-    });
+});

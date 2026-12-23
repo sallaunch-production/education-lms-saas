@@ -29,5 +29,4 @@ class QuestionOption extends Model
     {
         return $this->hasMany(QuizAttemptAnswer::class, 'selected_option_id');
     }
-    
 }

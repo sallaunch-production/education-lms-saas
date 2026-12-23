@@ -31,9 +31,9 @@ class Quiz extends Model
     public function questions(): BelongsToMany
     {
         return $this->BelongsToMany(Question::class, 'quiz_questions')
-        ->withPivot(['points', 'position'])
-        ->withTimestamps()
-        ->orderByPivot('position');
+            ->withPivot(['points', 'position'])
+            ->withTimestamps()
+            ->orderByPivot('position');
     }
 
     public function scopePublished($query)
@@ -41,11 +41,8 @@ class Quiz extends Model
         return $query->where('status', 'published');
     }
 
-
     public function attempts(): HasMany
     {
         return $this->hasMany(QuizAttempt::class);
     }
-
-    
 }

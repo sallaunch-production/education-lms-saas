@@ -15,8 +15,7 @@ class CourseService
     // Inject repository dependency.
     public function __construct(
         protected CourseRepository $repository
-    ) {
-    }
+    ) {}
 
     // Retrieve all courses owned by the authenticated teacher.
     public function getAll(?string $keyword = null): LengthAwarePaginator
@@ -38,7 +37,7 @@ class CourseService
             );
 
             // Upload thumbnail if provided.
-            if (!empty($data['thumbnail'])) {
+            if (! empty($data['thumbnail'])) {
 
                 $data['thumbnail'] = $this->uploadThumbnail(
                     $data['thumbnail']
@@ -70,7 +69,7 @@ class CourseService
             );
 
             // Replace old thumbnail.
-            if (!empty($data['thumbnail'])) {
+            if (! empty($data['thumbnail'])) {
 
                 if ($course->thumbnail) {
 
@@ -120,10 +119,10 @@ class CourseService
     }
 
     // Upload course thumbnail.
-    private function uploadThumbnail(?UploadedFile $file): ?string 
+    private function uploadThumbnail(?UploadedFile $file): ?string
     {
 
-        if (!$file) {
+        if (! $file) {
             return null;
         }
 
@@ -151,7 +150,7 @@ class CourseService
 
                 ->when(
                     $ignoreId,
-                    fn($query) => $query->whereKeyNot($ignoreId)
+                    fn ($query) => $query->whereKeyNot($ignoreId)
                 )
 
                 ->where('slug', $slug)

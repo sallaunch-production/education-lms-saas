@@ -6,10 +6,9 @@ use App\Models\Course;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
-
 class CourseRepository
 {
-    //Get all courses owned by a teacher.
+    // Get all courses owned by a teacher.
     public function paginate(User $teacher): LengthAwarePaginator
     {
         return $teacher->courses()
@@ -17,7 +16,7 @@ class CourseRepository
             ->paginate(10);
     }
 
-    //Search Teacher course
+    // Search Teacher course
     public function search(User $teacher, ?string $keyword): LengthAwarePaginator
     {
         return $teacher->courses()
@@ -29,19 +28,19 @@ class CourseRepository
             ->withQueryString();
     }
 
-    //Stroer new Course.
+    // Stroer new Course.
     public function create(User $teacher, array $data): Course
     {
         return $teacher->courses()->create($data);
     }
 
-    //Update existing course.
+    // Update existing course.
     public function update(Course $course, array $data): bool
     {
         return $course->update($data);
     }
 
-    //Delete Course 
+    // Delete Course
     public function delete(Course $course): bool
     {
         return $course->delete();

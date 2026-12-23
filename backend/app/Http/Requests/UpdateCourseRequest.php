@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\CourseLevel;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Enum;
-use App\Enums\CourseLevel;
 
 class UpdateCourseRequest extends FormRequest
 {

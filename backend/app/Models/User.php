@@ -2,22 +2,20 @@
 
 namespace App\Models;
 
-use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Laravel\Sanctum\HasApiTokens;
 // Spatie package for role and permission management
 use Spatie\Permission\Traits\HasRoles;
 
-
 class User extends Authenticatable
 {
-    use HasFactory;
     use HasApiTokens;
-    use Notifiable;
+    use HasFactory;
     use HasRoles;
+    use Notifiable;
 
     protected $fillable = [
         'name',
@@ -42,7 +40,6 @@ class User extends Authenticatable
     {
         return $this->hasMany(Course::class);
     }
-
 
     public function enrollments(): HasMany
     {

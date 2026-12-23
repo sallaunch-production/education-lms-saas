@@ -37,6 +37,6 @@ return [
     'grading' => [
         'url' => env('GRADING_SERVICE_URL', 'http://grading:8080'),
         'timeout' => (int) env('GRADING_SERVICE_TIMEOUT', 5),
-    ]
+    ],
 
 ];

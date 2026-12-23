@@ -8,8 +8,6 @@ use Illuminate\Support\Facades\DB;
 
 class QuestionSeeder extends Seeder
 {
-
-
     public function run(): void
     {
         // [code, category slug, question, explanation, [A,B,C,D], correct label]
@@ -37,7 +35,7 @@ class QuestionSeeder extends Seeder
             foreach ($questions as [$code, $slug, $content, $explanation, $options, $correct]) {
                 $categoryId = DB::table('question_categories')->where('slug', $slug)->value('id');
 
-                if (!$categoryId) {
+                if (! $categoryId) {
                     throw new \RuntimeException("Category '{$slug}' not found. Run QuestionCategorySeeder first.");
                 }
 

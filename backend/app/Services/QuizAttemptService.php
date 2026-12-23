@@ -2,12 +2,12 @@
 
 namespace App\Services;
 
+use App\Models\CourseEnrollment;
+use App\Models\QuestionOption;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
 use App\Models\QuizAttemptAnswer;
-use App\Models\QuestionOption;
-use App\Models\User;
-use App\Models\CourseEnrollment; //exist
+use App\Models\User; // exist
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -15,10 +15,7 @@ use Illuminate\Validation\ValidationException;
 
 class QuizAttemptService
 {
-
-    public function __construct(private QuizResultService $results)
-    {
-    }
+    public function __construct(private QuizResultService $results) {}
 
     public function start(int $quizId, int $userId): QuizAttempt
     {
@@ -49,24 +46,24 @@ class QuizAttemptService
                 ->where('status', 'in_progress')
                 ->get()
                 ->filter(fn ($a) => $a->isExpired($quiz));
-        
-                foreach ($stale as $staleAttempt) {
-                    try {
-                        $this->results->finalize($staleAttempt); // auto-submit and grade
-                    } catch (\Throwable $e) {
-                        // Grading service is down: do not block the student.
-                        // Mark the attempt as expired; it can be graded later.
-                        Log::warning('Auto-grade failed for stale attempt', [
-                            'attempt_id' => $staleAttempt->id,
-                            'error' => $e->getMessage(),
-                        ]);
 
-                        $staleAttempt->update([
-                            'status' => 'expired',
-                            'submitted_at' => $staleAttempt->submitted_at ?? now(),
-                        ]);
-                    }
+            foreach ($stale as $staleAttempt) {
+                try {
+                    $this->results->finalize($staleAttempt); // auto-submit and grade
+                } catch (\Throwable $e) {
+                    // Grading service is down: do not block the student.
+                    // Mark the attempt as expired; it can be graded later.
+                    Log::warning('Auto-grade failed for stale attempt', [
+                        'attempt_id' => $staleAttempt->id,
+                        'error' => $e->getMessage(),
+                    ]);
+
+                    $staleAttempt->update([
+                        'status' => 'expired',
+                        'submitted_at' => $staleAttempt->submitted_at ?? now(),
+                    ]);
                 }
+            }
 
             // 5. Prevent duplicate active attempts.
             $existingAttempt = QuizAttempt::query()
@@ -103,7 +100,7 @@ class QuizAttemptService
             $questions = $quiz->questions()
                 ->where('questions.is_active', true)
                 ->with([
-                    'options' => fn($query) => $query->orderBy('sort_order'),
+                    'options' => fn ($query) => $query->orderBy('sort_order'),
                 ])
                 ->orderByPivot('position')
                 ->get();
@@ -121,7 +118,7 @@ class QuizAttemptService
 
             // 10. Calculate total points.
             $totalPoints = $questions->sum(
-                fn($question) => (float) $question->pivot->points
+                fn ($question) => (float) $question->pivot->points
             );
 
             // 11. Create quiz attempt.
@@ -151,7 +148,7 @@ class QuizAttemptService
                     ),
 
                     'options' => $question->options
-                        ->map(fn($option) => Arr::except(
+                        ->map(fn ($option) => Arr::except(
                             $option->attributesToArray(),
                             [
                                 'created_at',
@@ -232,7 +229,7 @@ class QuizAttemptService
             ->where('status', 'active')
             ->exists();
 
-        if (!$isEnrolled) {
+        if (! $isEnrolled) {
             throw ValidationException::withMessages([
                 'enrollment' => 'You are not actively enrolled in the course.',
             ]);
@@ -253,7 +250,7 @@ class QuizAttemptService
                 ->where('question_id', $questionId)
                 ->exists();
 
-            if (!$belongs) {
+            if (! $belongs) {
                 throw ValidationException::withMessages([
                     'selected_option_id' => 'Option does not belong to this question.',
                 ]);
@@ -276,7 +273,6 @@ class QuizAttemptService
             ]);
         }
 
-
         // toleransi 30 detik untuk latensi jaringan
         if ($attempt->isExpired()) {
             throw ValidationException::withMessages([
@@ -284,5 +280,4 @@ class QuizAttemptService
             ]);
         }
     }
-    
 }

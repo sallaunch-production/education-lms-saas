@@ -5,15 +5,14 @@ namespace App\Services;
 use App\Models\QuizAttempt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+
 // 04-12-2026
 class QuizResultService
 {
     // Tipe soal yang bisa dinilai otomatis oleh Go saat ini.
     private const AUTO_GRADED_TYPES = ['single_choice', 'multiple_choice', 'true_false'];
 
-    public function __construct(private GradingClient $grader)
-    {
-    }
+    public function __construct(private GradingClient $grader) {}
 
     public function finalize(QuizAttempt $attempt): QuizAttempt
     {
@@ -33,7 +32,7 @@ class QuizResultService
                 ->where('quiz_id', $attempt->quiz_id)
                 ->pluck('points', 'question_id');
 
-            $total  = 0.0;
+            $total = 0.0;
             $earned = 0.0;
 
             foreach ($attempt->answers as $answer) {
@@ -46,18 +45,20 @@ class QuizResultService
                 $total += $points;
 
                 // Tipe soal yang belum didukung: dinilai manual nanti
-                if (!in_array($question->type, self::AUTO_GRADED_TYPES, true)) {
+                if (! in_array($question->type, self::AUTO_GRADED_TYPES, true)) {
                     Log::info('Question type not auto-graded', [
                         'question_id' => $question->id,
-                        'type'        => $question->type,
+                        'type' => $question->type,
                     ]);
                     $answer->update(['points' => $points, 'is_correct' => null, 'awarded_points' => 0]);
+
                     continue;
                 }
 
                 // Tidak dijawab: 0 tanpa memanggil Go (Go menolak jawaban kosong)
                 if ($answer->selectedOption === null) {
                     $answer->update(['points' => $points, 'is_correct' => false, 'awarded_points' => 0]);
+
                     continue;
                 }
 
@@ -68,35 +69,35 @@ class QuizResultService
                 }
 
                 $result = $this->grader->grade([
-                    'submission_id'   => (int) $attempt->id,
-                    'question_id'     => (int) $question->id,
-                    'topic'           => '',
+                    'submission_id' => (int) $attempt->id,
+                    'question_id' => (int) $question->id,
+                    'topic' => '',
                     'expected_answer' => (string) $correctOption->option_label,
-                    'student_answer'  => (string) $answer->selectedOption->option_label,
+                    'student_answer' => (string) $answer->selectedOption->option_label,
                 ]);
 
                 $awarded = round($points * $result['score'] / 100, 2);
                 $earned += $awarded;
 
                 $answer->update([
-                    'points'         => $points,
-                    'is_correct'     => $result['is_correct'],
+                    'points' => $points,
+                    'is_correct' => $result['is_correct'],
                     'awarded_points' => $awarded,
                 ]);
             }
 
-        $attempt->loadMissing('quiz');
-        $percentage = $total > 0 ? round($earned / $total * 100, 2) : 0;
+            $attempt->loadMissing('quiz');
+            $percentage = $total > 0 ? round($earned / $total * 100, 2) : 0;
 
-        $attempt->update([
-            'total_points'     => $total,
-            'earned_points'    => $earned,
-            'score_percentage' => $percentage,
-            'is_passed'        => $percentage >= (float) $attempt->quiz->passing_score,
-            'status'           => 'graded',
-            'submitted_at'     => $attempt->submitted_at ?? now(),
-            'graded_at'        => now(),
-        ]);
+            $attempt->update([
+                'total_points' => $total,
+                'earned_points' => $earned,
+                'score_percentage' => $percentage,
+                'is_passed' => $percentage >= (float) $attempt->quiz->passing_score,
+                'status' => 'graded',
+                'submitted_at' => $attempt->submitted_at ?? now(),
+                'graded_at' => now(),
+            ]);
 
             return $attempt->fresh();
         });

@@ -3,9 +3,9 @@
 namespace App\Http\Requests;
 
 // use Illuminate\Contracts\Validation\ValidationRule;
+use App\Enums\CourseLevel;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Enum;
-use App\Enums\CourseLevel;
 
 class StoreCourseRequest extends FormRequest
 {
@@ -25,7 +25,7 @@ class StoreCourseRequest extends FormRequest
 
             'description' => ['required', 'string'],
 
-            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048',],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
 
             'price' => [
                 'required',
@@ -41,6 +41,4 @@ class StoreCourseRequest extends FormRequest
 
         ];
     }
-
-
 }

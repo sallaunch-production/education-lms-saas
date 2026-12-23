@@ -2,19 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Course;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
-use Illuminate\Http\Request;
+use App\Models\Course;
 use App\Services\CourseService;
+use Illuminate\Http\Request;
 
 class CourseController extends Controller
 {
-    public function __construct(protected CourseService $service)
-    {
-    }
+    public function __construct(protected CourseService $service) {}
 
-    //Display a listing of the resource.
+    // Display a listing of the resource.
     public function index(Request $request)
     {
         $this->authorize('viewAny', Course::class);
@@ -24,7 +22,7 @@ class CourseController extends Controller
         return view('courses.index', compact('courses'));
     }
 
-    //Show create form.
+    // Show create form.
     public function create()
     {
         $this->authorize('create', Course::class);
@@ -32,7 +30,7 @@ class CourseController extends Controller
         return view('courses.create');
     }
 
-    //Store a newly created resource in storage.
+    // Store a newly created resource in storage.
     public function store(StoreCourseRequest $request)
     {
 
@@ -45,7 +43,6 @@ class CourseController extends Controller
             ->with('success', 'Courses created Succesfully✅');
     }
 
-
     public function show(Course $course)
     {
         $this->authorize('show', Course::class);
@@ -53,7 +50,7 @@ class CourseController extends Controller
         return view('courses.show', compact('course'));
     }
 
-    //Show edit form.
+    // Show edit form.
     public function edit(Course $course)
     {
         $this->authorize('update', $course);
@@ -61,7 +58,7 @@ class CourseController extends Controller
         return view('courses.edit', compact('course'));
     }
 
-    //Update the specified resource in storage.
+    // Update the specified resource in storage.
     public function update(UpdateCourseRequest $request, Course $course)
     {
 
@@ -76,10 +73,9 @@ class CourseController extends Controller
             ->route('courses.index')
             ->with('success', 'Course updated succesfully🔄️');
 
-
     }
 
-    //Remove the specified resource from storage.
+    // Remove the specified resource from storage.
     public function destroy(Course $course)
     {
         $this->authorize('delete', $course);
@@ -91,8 +87,7 @@ class CourseController extends Controller
             ->with('success', 'Course has been delete🗑️');
     }
 
-
-    //restore service
+    // restore service
     public function restore(int $id)
     {
         $this->service->restore($id);
